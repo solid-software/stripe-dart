@@ -1547,6 +1547,8 @@ Price _$PriceFromJson(Map<String, dynamic> json) => Price(
           : Recurring.fromJson(json['recurring'] as Map<String, dynamic>),
       unitAmount: (json['unit_amount'] as num).toInt(),
       lookupKey: json['lookup_key'] as String?,
+      taxBehavior:
+          $enumDecodeNullable(_$PriceTaxBehaviorEnumMap, json['tax_behavior']),
     );
 
 Map<String, dynamic> _$PriceToJson(Price instance) {
@@ -1568,6 +1570,7 @@ Map<String, dynamic> _$PriceToJson(Price instance) {
   writeNotNull('recurring', instance.recurring?.toJson());
   val['unit_amount'] = instance.unitAmount;
   writeNotNull('lookup_key', instance.lookupKey);
+  writeNotNull('tax_behavior', _$PriceTaxBehaviorEnumMap[instance.taxBehavior]);
   return val;
 }
 
@@ -1578,6 +1581,12 @@ const _$_PriceObjectEnumMap = {
 const _$PriceTypeEnumMap = {
   PriceType.one_time: 'one_time',
   PriceType.recurring: 'recurring',
+};
+
+const _$PriceTaxBehaviorEnumMap = {
+  PriceTaxBehavior.inclusive: 'inclusive',
+  PriceTaxBehavior.exclusive: 'exclusive',
+  PriceTaxBehavior.unspecified: 'unspecified',
 };
 
 Product _$ProductFromJson(Map<String, dynamic> json) => Product(
