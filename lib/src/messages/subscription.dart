@@ -12,6 +12,7 @@ enum SubscriptionStatus {
   past_due,
   canceled,
   unpaid,
+  paused,
   // Only available for requests:
   all,
   ended,

@@ -3193,6 +3193,7 @@ const _$SubscriptionStatusEnumMap = {
   SubscriptionStatus.past_due: 'past_due',
   SubscriptionStatus.canceled: 'canceled',
   SubscriptionStatus.unpaid: 'unpaid',
+  SubscriptionStatus.paused: 'paused',
   SubscriptionStatus.all: 'all',
   SubscriptionStatus.ended: 'ended',
 };
